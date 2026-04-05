@@ -1,0 +1,647 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+// ---------------- BITMAP ----------------
+// 'hanuman', 126x64px
+const unsigned char epd_bitmap_hanuman [] PROGMEM = {
+  0xff, 0x7a, 0x0c, 0x04, 0x11, 0x9f, 0x00, 0x00, 0x00, 0x00, 0xf2, 0x10, 0x40, 0x60, 0x5f, 0xdc,
+  0x02, 0x01, 0x03, 0x02, 0x40, 0xc0, 0x01, 0xfe, 0xff, 0x00, 0x03, 0x00, 0x40, 0x80, 0x80, 0x40,
+  0x48, 0x01, 0x80, 0x80, 0x40, 0x01, 0x7f, 0xfe, 0x3f, 0xff, 0x00, 0x06, 0x01, 0x01, 0x80, 0x54,
+  0x43, 0x00, 0xc0, 0x01, 0xc0, 0x1f, 0xff, 0xf8, 0x1f, 0xff, 0xf0, 0x03, 0x02, 0x03, 0x01, 0x84,
+  0x40, 0xc0, 0xc0, 0x7f, 0x01, 0xff, 0xff, 0xe0, 0x07, 0xff, 0xff, 0x01, 0xfe, 0x06, 0x06, 0x0c,
+  0x40, 0xa0, 0x27, 0xec, 0x0f, 0xff, 0xff, 0xeb, 0x6f, 0xff, 0xff, 0xf0, 0x27, 0xcc, 0x0a, 0x0c,
+  0x00, 0xd0, 0x8e, 0xf0, 0x7f, 0xff, 0xff, 0xd4, 0x03, 0xff, 0xff, 0xfc, 0x06, 0x72, 0x0c, 0x08,
+  0x70, 0x44, 0x4f, 0x01, 0xff, 0xff, 0xfc, 0x01, 0xc0, 0x3f, 0xff, 0xff, 0x80, 0xe6, 0x00, 0x1c,
+  0x06, 0x0a, 0xfa, 0x07, 0xff, 0xff, 0xf8, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xe0, 0xfe, 0x60, 0xe0,
+  0x01, 0xc7, 0xec, 0x1f, 0xff, 0xff, 0xf8, 0x02, 0xa0, 0x1f, 0xff, 0xff, 0xf8, 0x1d, 0xc7, 0x80,
+  0x08, 0x7d, 0xb0, 0x7f, 0xff, 0xff, 0xfa, 0xe0, 0x03, 0x3f, 0xff, 0xff, 0xfc, 0x0b, 0xfe, 0x70,
+  0x07, 0xee, 0xc0, 0xff, 0xff, 0xff, 0xe0, 0x07, 0xc0, 0x07, 0xff, 0xff, 0xff, 0x03, 0xbb, 0x80,
+  0x0f, 0xbb, 0x03, 0xff, 0xff, 0xff, 0x01, 0xa6, 0x60, 0x80, 0xef, 0xff, 0xff, 0x80, 0x6e, 0xf0,
+  0x3e, 0x60, 0x07, 0xff, 0xff, 0xfc, 0x05, 0x5c, 0x3f, 0x40, 0x3f, 0x7f, 0xff, 0xe0, 0x19, 0xfc,
+  0xfb, 0x83, 0x0f, 0xff, 0xff, 0xf0, 0x38, 0x61, 0x08, 0x1c, 0x0f, 0xfb, 0xbf, 0xe0, 0x87, 0x78,
+  0xf7, 0x0e, 0x1f, 0xff, 0xff, 0xc0, 0xc0, 0xd8, 0x33, 0x03, 0x03, 0xff, 0xff, 0xf8, 0xe0, 0xdc,
+  0xdc, 0x3e, 0x3f, 0xff, 0xff, 0x03, 0x0a, 0x23, 0x4c, 0xd0, 0x81, 0xff, 0xff, 0xf8, 0x78, 0x34,
+  0xf0, 0xe4, 0x3f, 0xff, 0xff, 0x82, 0x8d, 0xa5, 0xa4, 0xa2, 0x41, 0x7f, 0xff, 0xfc, 0x07, 0x0c,
+  0x83, 0x88, 0x7f, 0xff, 0xfe, 0x86, 0xe0, 0x33, 0xcc, 0x06, 0xe1, 0xff, 0xff, 0xfe, 0x21, 0xc0,
+  0x0e, 0x08, 0xff, 0xff, 0xfe, 0x0e, 0x11, 0x08, 0x11, 0x10, 0x50, 0x7f, 0xff, 0xfe, 0x00, 0x60,
+  0x38, 0x00, 0xff, 0xff, 0xf8, 0x1d, 0x00, 0x05, 0x20, 0x00, 0x30, 0x3f, 0xff, 0xff, 0x00, 0x1c,
+  0x60, 0x80, 0xff, 0xff, 0xff, 0x18, 0x87, 0xf8, 0x1f, 0xd1, 0x08, 0xff, 0xff, 0xff, 0x02, 0x84,
+  0xc3, 0xf1, 0xff, 0xff, 0xfc, 0x30, 0x30, 0x01, 0x40, 0x0c, 0x0c, 0x7f, 0xff, 0xff, 0x0f, 0xc0,
+  0x04, 0xe1, 0xff, 0xff, 0xdc, 0x60, 0x82, 0xa0, 0x01, 0x41, 0x04, 0x3f, 0xff, 0xff, 0x0e, 0x20,
+  0x1f, 0x81, 0xff, 0xff, 0xff, 0x60, 0x0f, 0xfe, 0xff, 0xf0, 0x04, 0xff, 0xff, 0xff, 0x83, 0xf8,
+  0x00, 0x01, 0xff, 0xff, 0xfe, 0x60, 0x1f, 0xf5, 0xaf, 0xf8, 0x05, 0xff, 0xff, 0xff, 0x00, 0x00,
+  0x00, 0x60, 0xff, 0xfe, 0xff, 0x20, 0x3f, 0xf5, 0xaf, 0xfc, 0x05, 0x7f, 0xff, 0xff, 0x08, 0x00,
+  0xff, 0x80, 0xff, 0xff, 0xff, 0x90, 0x30, 0x3a, 0x9c, 0x0c, 0x04, 0xff, 0xff, 0xff, 0x03, 0xfc,
+  0x1f, 0x00, 0xff, 0xff, 0xfc, 0x70, 0x6f, 0x04, 0x41, 0xf4, 0x0e, 0x3f, 0xff, 0xff, 0x00, 0xf8,
+  0x9e, 0x78, 0xff, 0xf7, 0xf8, 0x9c, 0x7a, 0x43, 0x82, 0xae, 0x39, 0x3f, 0xff, 0xfe, 0x1e, 0xf0,
+  0x0f, 0xc0, 0x7f, 0xff, 0xfd, 0x80, 0xf0, 0x03, 0xc0, 0x4f, 0x23, 0x3f, 0xff, 0xfe, 0x03, 0xf0,
+  0x8f, 0x0c, 0x3f, 0xff, 0xfc, 0xc0, 0xfd, 0x5b, 0xd9, 0x3f, 0x03, 0x7f, 0xff, 0xf8, 0x20, 0xf0,
+  0x8f, 0x1c, 0x1f, 0xbf, 0xfe, 0xe8, 0x7f, 0xff, 0xff, 0xfe, 0x16, 0xff, 0xff, 0xfc, 0x78, 0xe0,
+  0xcf, 0x1e, 0x1f, 0xff, 0xff, 0x3c, 0x3f, 0xff, 0xff, 0xfc, 0x3d, 0xff, 0xff, 0xf0, 0xf8, 0xf0,
+  0xe7, 0x84, 0x07, 0xff, 0xff, 0x82, 0x02, 0xf3, 0x8f, 0x80, 0x70, 0xff, 0xff, 0xd0, 0x01, 0xe4,
+  0x19, 0xc1, 0x87, 0xff, 0xfe, 0x08, 0x07, 0xfc, 0x7f, 0xe0, 0x10, 0x3f, 0xff, 0xe1, 0x03, 0xd8,
+  0x02, 0xb1, 0xc1, 0xff, 0xf0, 0x00, 0x0b, 0xff, 0x7f, 0xb0, 0x00, 0x0f, 0xff, 0x87, 0x8f, 0x00,
+  0xfc, 0x04, 0xf0, 0xff, 0xc0, 0x50, 0x0d, 0xfe, 0xff, 0x90, 0x0a, 0x03, 0xfe, 0x0f, 0x20, 0x7c,
+  0xff, 0xf8, 0x38, 0x3f, 0xc0, 0x70, 0x80, 0xb4, 0x2c, 0x61, 0x1a, 0x01, 0xfc, 0x1c, 0x1f, 0xfc,
+  0xfe, 0x20, 0x0e, 0x1f, 0x40, 0x6e, 0xe6, 0x97, 0xea, 0x86, 0xce, 0x02, 0xf0, 0x70, 0x09, 0x74,
+  0x63, 0xc1, 0x1f, 0x07, 0x80, 0x1f, 0x81, 0xff, 0xff, 0x81, 0xf8, 0x01, 0xe1, 0xf8, 0x03, 0x44,
+  0x0f, 0x0f, 0xff, 0xc1, 0xc0, 0x00, 0x00, 0x1f, 0xe8, 0x00, 0x00, 0x03, 0x83, 0xff, 0xf0, 0xe0,
+  0x0a, 0x1f, 0xff, 0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x0f, 0xff, 0xf8, 0x50,
+  0x0e, 0x1f, 0xff, 0xfe, 0x80, 0x01, 0x20, 0x00, 0x00, 0x04, 0x80, 0x02, 0xff, 0xff, 0xf8, 0xf0,
+  0xe5, 0x1f, 0xff, 0xf0, 0x00, 0xd1, 0x90, 0x00, 0x00, 0x1a, 0x83, 0x00, 0x0f, 0xff, 0xf8, 0x2c,
+  0xfa, 0x07, 0xfe, 0x04, 0x00, 0xe0, 0xcc, 0x00, 0x00, 0x67, 0x03, 0x00, 0x20, 0x7f, 0xe0, 0xf4,
+  0x7f, 0x8f, 0xf0, 0x60, 0x00, 0xb0, 0x31, 0x80, 0x03, 0x8c, 0x11, 0x00, 0x06, 0x0f, 0xf1, 0xdc,
+  0x0f, 0xff, 0xc1, 0x80, 0x01, 0xf2, 0x8e, 0x2b, 0xd0, 0x71, 0x23, 0x80, 0x01, 0x07, 0xff, 0xf4,
+  0x01, 0xff, 0x82, 0x00, 0x00, 0xf2, 0x41, 0xfc, 0x5f, 0x83, 0x23, 0x00, 0x00, 0x41, 0xff, 0x80,
+  0x60, 0x7f, 0x00, 0x00, 0x00, 0xf9, 0x62, 0x07, 0xa0, 0x46, 0x63, 0x00, 0x00, 0x00, 0xfc, 0x1c,
+  0xff, 0xfe, 0x00, 0x00, 0x00, 0xfd, 0x18, 0x20, 0x9b, 0x0c, 0xdf, 0x00, 0x00, 0x00, 0x7f, 0xfc,
+  0xc3, 0xfe, 0x00, 0x00, 0x00, 0xfc, 0x8c, 0x00, 0x00, 0x31, 0x3e, 0x00, 0x00, 0x00, 0x7f, 0x80,
+  0x0f, 0xfc, 0x00, 0x00, 0x00, 0x37, 0x63, 0xc0, 0x03, 0xc5, 0xfc, 0x00, 0x00, 0x00, 0x7f, 0xe0,
+  0x8f, 0xfe, 0x00, 0x00, 0x00, 0x37, 0x98, 0x3c, 0x38, 0x1b, 0xcc, 0x00, 0x00, 0x00, 0x7f, 0xf0,
+  0x1f, 0xff, 0x00, 0x00, 0x00, 0x00, 0xe6, 0x03, 0xc0, 0x66, 0x18, 0x80, 0x00, 0x00, 0xff, 0xf8,
+  0x3f, 0xfc, 0xc0, 0x00, 0x00, 0x18, 0xe1, 0x43, 0x83, 0x8e, 0x38, 0x00, 0x00, 0x03, 0x3f, 0xf8,
+  0xff, 0xf9, 0x20, 0x00, 0x00, 0x1c, 0x31, 0x2c, 0x34, 0x9c, 0x32, 0x00, 0x00, 0x04, 0x9f, 0xfc,
+  0x1f, 0xf0, 0xb0, 0x00, 0x80, 0x0e, 0x18, 0x63, 0xc6, 0x18, 0x70, 0x01, 0x00, 0x0d, 0x17, 0xf8,
+  0x3f, 0x58, 0xd9, 0x00, 0xc0, 0x06, 0x18, 0x18, 0x18, 0x38, 0x60, 0x03, 0x00, 0x2b, 0x2e, 0xf8,
+  0x7f, 0x8a, 0xb7, 0xff, 0xc0, 0x0e, 0x0c, 0x06, 0x60, 0x30, 0xe0, 0x03, 0xff, 0x8d, 0x11, 0xfc,
+  0xff, 0x15, 0x7d, 0xeb, 0xe0, 0x07, 0x0e, 0x01, 0xc0, 0x70, 0xc0, 0x17, 0xaf, 0xfc, 0xb4, 0xfc,
+  0xfd, 0xdc, 0x00, 0x03, 0x9c, 0x03, 0x06, 0x01, 0x00, 0x40, 0xc0, 0xbb, 0xc0, 0x00, 0x43, 0xfc,
+  0xfe, 0x00, 0x00, 0x01, 0xe7, 0xf3, 0x03, 0x00, 0x00, 0xe1, 0x9f, 0xc7, 0x80, 0x00, 0x00, 0x74,
+  0xfe, 0x00, 0x00, 0x03, 0xf0, 0x03, 0x83, 0xc0, 0x03, 0xc0, 0xc0, 0x0f, 0xc0, 0x00, 0x00, 0x7c
+};
+
+// ---------------- PINS ----------------
+const int SDA_PIN = 8;
+const int SCL_PIN = 9;
+
+const int BTN_MODE  = 2;
+const int BTN_START = 3;
+const int BTN_RESET = 4;
+
+const int BUZZER_PIN = 5;
+const int BUZZER_FREQ = 2000;
+
+// ---------------- TIMING ----------------
+const unsigned long DEBOUNCE_MS = 50;
+const unsigned long LONG_PRESS_MS = 800;
+const unsigned long SPLASH_MS = 2500;
+
+// ---------------- MODES ----------------
+enum MainMode {
+  MODE_PICTURE,
+  MODE_STOPWATCH,
+  MODE_TIMER
+};
+
+enum RunState {
+  STATE_IDLE,
+  STATE_RUNNING,
+  STATE_PAUSED,
+  STATE_SETTING,
+  STATE_FINISHED
+};
+
+MainMode currentMode = MODE_PICTURE;
+RunState stopwatchState = STATE_IDLE;
+RunState timerState = STATE_IDLE;
+
+// ---------------- STOPWATCH ----------------
+unsigned long swStartMillis = 0;
+unsigned long swElapsedBeforePause = 0;
+
+// ---------------- TIMER ----------------
+int setHours = 0;
+int setMinutes = 1;
+int setSeconds = 0;
+
+unsigned long timerDurationMs = 0;
+unsigned long timerStartMillis = 0;
+unsigned long timerRemainingBeforePause = 0;
+int timerSetField = 0; // 0 HH, 1 MM, 2 SS
+
+// ---------------- BUZZER ----------------
+unsigned long lastBeepToggle = 0;
+bool buzzerOn = false;
+
+// ---------------- BUTTON STRUCT ----------------
+struct Button {
+  int pin;
+  bool stableState;
+  bool lastReading;
+  unsigned long lastDebounceTime;
+  unsigned long pressStartTime;
+  bool longPressHandled;
+};
+
+Button btnMode  = {BTN_MODE, HIGH, HIGH, 0, 0, false};
+Button btnStart = {BTN_START, HIGH, HIGH, 0, 0, false};
+Button btnReset = {BTN_RESET, HIGH, HIGH, 0, 0, false};
+
+// ---------------- FUNCTION DECLARATIONS ----------------
+void updateButton(Button &btn);
+bool isShortPress(Button &btn);
+bool isLongPress(Button &btn);
+
+void handleInputs();
+void handleModeButtonShort();
+void handleStartButtonShort();
+void handleResetButtonShort();
+void handleResetButtonLong();
+void handleStartButtonLong();
+
+void updateStopwatch();
+void updateTimer();
+void updateBuzzer();
+
+void drawUI();
+void drawPictureScreen();
+void drawStopwatchScreen();
+void drawTimerScreen();
+
+unsigned long getCurrentStopwatchElapsed();
+unsigned long getCurrentTimerRemaining();
+
+void formatTimeHMS(unsigned long totalMs, char *buffer);
+void formatStopwatch(unsigned long totalMs, char *buffer);
+
+void startBeepPattern();
+void stopBeepPattern();
+void beepShort();
+
+void recalculateTimerDuration();
+
+// ---------------- SETUP ----------------
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  pinMode(BTN_MODE, INPUT_PULLUP);
+  pinMode(BTN_START, INPUT_PULLUP);
+  pinMode(BTN_RESET, INPUT_PULLUP);
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+  ledcAttach(BUZZER_PIN, BUZZER_FREQ, 8);
+  ledcWriteTone(BUZZER_PIN, 0);
+
+  Wire.begin(SDA_PIN, SCL_PIN);
+
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("SSD1306 allocation failed");
+    while (true) {}
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+
+  recalculateTimerDuration();
+
+  // Startup splash image
+  display.clearDisplay();
+  display.drawBitmap(1, 0, epd_bitmap_hanuman, 126, 64, SSD1306_WHITE);
+  display.display();
+  delay(SPLASH_MS);
+
+  currentMode = MODE_PICTURE;
+}
+
+// ---------------- LOOP ----------------
+void loop() {
+  updateButton(btnMode);
+  updateButton(btnStart);
+  updateButton(btnReset);
+
+  handleInputs();
+  updateStopwatch();
+  updateTimer();
+  updateBuzzer();
+  drawUI();
+}
+
+// ---------------- BUTTON HANDLING ----------------
+void updateButton(Button &btn) {
+  bool reading = digitalRead(btn.pin);
+
+  if (reading != btn.lastReading) {
+    btn.lastDebounceTime = millis();
+  }
+
+  if ((millis() - btn.lastDebounceTime) > DEBOUNCE_MS) {
+    if (reading != btn.stableState) {
+      btn.stableState = reading;
+
+      if (btn.stableState == LOW) {
+        btn.pressStartTime = millis();
+        btn.longPressHandled = false;
+      }
+    }
+  }
+
+  btn.lastReading = reading;
+}
+
+bool isShortPress(Button &btn) {
+  static bool handledMode = false;
+  static bool handledStart = false;
+  static bool handledReset = false;
+
+  bool *handledFlag = nullptr;
+  if (btn.pin == BTN_MODE) handledFlag = &handledMode;
+  if (btn.pin == BTN_START) handledFlag = &handledStart;
+  if (btn.pin == BTN_RESET) handledFlag = &handledReset;
+
+  if (btn.stableState == LOW) {
+    if (handledFlag) *handledFlag = false;
+    return false;
+  }
+
+  if (btn.stableState == HIGH && !btn.longPressHandled && btn.pressStartTime != 0) {
+    unsigned long held = millis() - btn.pressStartTime;
+    if (held >= DEBOUNCE_MS && held < LONG_PRESS_MS) {
+      if (handledFlag && !(*handledFlag)) {
+        *handledFlag = true;
+        btn.pressStartTime = 0;
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+bool isLongPress(Button &btn) {
+  if (btn.stableState == LOW && !btn.longPressHandled) {
+    if ((millis() - btn.pressStartTime) >= LONG_PRESS_MS) {
+      btn.longPressHandled = true;
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------------- INPUT LOGIC ----------------
+void handleInputs() {
+  if (isShortPress(btnMode)) {
+    handleModeButtonShort();
+  }
+
+  if (isShortPress(btnStart)) {
+    handleStartButtonShort();
+  }
+
+  if (isShortPress(btnReset)) {
+    handleResetButtonShort();
+  }
+
+  if (isLongPress(btnReset)) {
+    handleResetButtonLong();
+  }
+  if (isLongPress(btnStart)) {
+  handleStartButtonLong();
+  }
+}
+
+void handleModeButtonShort() {
+  stopBeepPattern();
+
+  if (currentMode == MODE_TIMER && timerState == STATE_SETTING) {
+    if (timerSetField == 0) {
+      setHours = (setHours - 1 + 100) % 100;
+    } else if (timerSetField == 1) {
+      setMinutes = (setMinutes - 1 + 60) % 60;
+    } else if (timerSetField == 2) {
+      setSeconds = (setSeconds - 1 + 60) % 60;
+    }
+    recalculateTimerDuration();
+    beepShort();
+    return;
+  }
+
+  if (currentMode == MODE_PICTURE) {
+    currentMode = MODE_STOPWATCH;
+  } else if (currentMode == MODE_STOPWATCH) {
+    currentMode = MODE_TIMER;
+  } else {
+    currentMode = MODE_PICTURE;
+  }
+
+  beepShort();
+}
+
+void handleStartButtonShort() {
+  stopBeepPattern();
+
+  if (currentMode == MODE_PICTURE) {
+    return;
+  }
+
+  if (currentMode == MODE_STOPWATCH) {
+    if (stopwatchState == STATE_IDLE) {
+      swStartMillis = millis();
+      swElapsedBeforePause = 0;
+      stopwatchState = STATE_RUNNING;
+    } 
+    else if (stopwatchState == STATE_RUNNING) {
+      swElapsedBeforePause = getCurrentStopwatchElapsed();
+      stopwatchState = STATE_PAUSED;
+    } 
+    else if (stopwatchState == STATE_PAUSED) {
+      swStartMillis = millis();
+      stopwatchState = STATE_RUNNING;
+    }
+    beepShort();
+  }
+
+  else if (currentMode == MODE_TIMER) {
+    if (timerState == STATE_SETTING) {
+      if (timerSetField == 0) {
+        setHours = (setHours + 1) % 100;
+      } else if (timerSetField == 1) {
+        setMinutes = (setMinutes + 1) % 60;
+      } else if (timerSetField == 2) {
+        setSeconds = (setSeconds + 1) % 60;
+      }
+      recalculateTimerDuration();
+      beepShort();
+      return;
+    }
+
+    if (timerState == STATE_IDLE) {
+      recalculateTimerDuration();
+      if (timerDurationMs > 0) {
+        timerStartMillis = millis();
+        timerRemainingBeforePause = timerDurationMs;
+        timerState = STATE_RUNNING;
+        beepShort();
+      }
+    } 
+    else if (timerState == STATE_RUNNING) {
+      timerRemainingBeforePause = getCurrentTimerRemaining();
+      timerState = STATE_PAUSED;
+      beepShort();
+    } 
+    else if (timerState == STATE_PAUSED) {
+      timerStartMillis = millis();
+      timerState = STATE_RUNNING;
+      beepShort();
+    } 
+    else if (timerState == STATE_FINISHED) {
+      timerState = STATE_IDLE;
+      timerRemainingBeforePause = timerDurationMs;
+      stopBeepPattern();
+      beepShort();
+    }
+  }
+}
+void handleStartButtonLong() {
+  if (currentMode == MODE_TIMER && timerState == STATE_SETTING) {
+    recalculateTimerDuration();
+    timerRemainingBeforePause = timerDurationMs;
+    timerState = STATE_IDLE;
+    beepShort();
+  }
+}
+void handleResetButtonShort() {
+  stopBeepPattern();
+
+  if (currentMode == MODE_PICTURE) {
+    return;
+  }
+
+  if (currentMode == MODE_STOPWATCH) {
+    if (stopwatchState == STATE_PAUSED || stopwatchState == STATE_IDLE) {
+      swElapsedBeforePause = 0;
+      stopwatchState = STATE_IDLE;
+      beepShort();
+    }
+  }
+
+  else if (currentMode == MODE_TIMER) {
+    if (timerState == STATE_SETTING) {
+      timerSetField = (timerSetField + 1) % 3;
+      beepShort();
+      return;
+    }
+
+    if (timerState == STATE_PAUSED || timerState == STATE_IDLE || timerState == STATE_FINISHED) {
+      recalculateTimerDuration();
+      timerRemainingBeforePause = timerDurationMs;
+      timerState = STATE_IDLE;
+      beepShort();
+    }
+  }
+}
+
+void handleResetButtonLong() {
+  if (currentMode == MODE_TIMER) {
+    stopBeepPattern();
+
+    if (timerState == STATE_IDLE || timerState == STATE_PAUSED || timerState == STATE_SETTING) {
+      timerState = STATE_SETTING;
+      timerSetField = 0;
+      beepShort();
+    }
+  }
+}
+
+// ---------------- STOPWATCH ----------------
+void updateStopwatch() {
+}
+
+unsigned long getCurrentStopwatchElapsed() {
+  if (stopwatchState == STATE_RUNNING) {
+    return swElapsedBeforePause + (millis() - swStartMillis);
+  }
+  return swElapsedBeforePause;
+}
+
+// ---------------- TIMER ----------------
+void updateTimer() {
+  if (currentMode != MODE_TIMER) return;
+
+  if (timerState == STATE_RUNNING) {
+    unsigned long remaining = getCurrentTimerRemaining();
+    if (remaining == 0) {
+      timerRemainingBeforePause = 0;
+      timerState = STATE_FINISHED;
+      startBeepPattern();
+    }
+  }
+}
+
+unsigned long getCurrentTimerRemaining() {
+  if (timerState == STATE_RUNNING) {
+    unsigned long elapsed = millis() - timerStartMillis;
+    if (elapsed >= timerRemainingBeforePause) {
+      return 0;
+    }
+    return timerRemainingBeforePause - elapsed;
+  }
+
+  if (timerState == STATE_PAUSED || timerState == STATE_FINISHED) {
+    return timerRemainingBeforePause;
+  }
+
+  return timerDurationMs;
+}
+
+void recalculateTimerDuration() {
+  timerDurationMs =
+      ((unsigned long)setHours * 3600000UL) +
+      ((unsigned long)setMinutes * 60000UL) +
+      ((unsigned long)setSeconds * 1000UL);
+
+  timerRemainingBeforePause = timerDurationMs;
+}
+
+// ---------------- BUZZER ----------------
+void beepShort() {
+  ledcWriteTone(BUZZER_PIN, BUZZER_FREQ);
+  delay(50);
+  ledcWriteTone(BUZZER_PIN, 0);
+}
+
+void startBeepPattern() {
+  lastBeepToggle = millis();
+  buzzerOn = true;
+  ledcWriteTone(BUZZER_PIN, BUZZER_FREQ);
+}
+
+void stopBeepPattern() {
+  buzzerOn = false;
+  ledcWriteTone(BUZZER_PIN, 0);
+}
+
+void updateBuzzer() {
+  if (timerState == STATE_FINISHED) {
+    if (millis() - lastBeepToggle >= 300) {
+      lastBeepToggle = millis();
+      buzzerOn = !buzzerOn;
+
+      if (buzzerOn) {
+        ledcWriteTone(BUZZER_PIN, BUZZER_FREQ);
+      } else {
+        ledcWriteTone(BUZZER_PIN, 0);
+      }
+    }
+  } else {
+    ledcWriteTone(BUZZER_PIN, 0);
+  }
+}
+
+// ---------------- DISPLAY ----------------
+void drawUI() {
+  display.clearDisplay();
+
+  if (currentMode == MODE_PICTURE) {
+    drawPictureScreen();
+  } else if (currentMode == MODE_STOPWATCH) {
+    drawStopwatchScreen();
+  } else {
+    drawTimerScreen();
+  }
+
+  display.display();
+}
+
+void drawPictureScreen() {
+  display.drawBitmap(1, 0, epd_bitmap_hanuman, 126, 64, SSD1306_WHITE);
+}
+
+void drawStopwatchScreen() {
+  char timeBuffer[16];
+  formatStopwatch(getCurrentStopwatchElapsed(), timeBuffer);
+
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.println("STOPWATCH");
+
+  display.setTextSize(2);
+  display.setCursor(0, 18);
+  display.println(timeBuffer);
+
+  display.setTextSize(1);
+  display.setCursor(0, 52);
+
+  if (stopwatchState == STATE_IDLE) {
+    display.print("IDLE");
+  } else if (stopwatchState == STATE_RUNNING) {
+    display.print("RUNNING");
+  } else if (stopwatchState == STATE_PAUSED) {
+    display.print("PAUSED");
+  }
+}
+
+void drawTimerScreen() {
+  char timeBuffer[16];
+
+  unsigned long displayMs;
+  if (timerState == STATE_SETTING) {
+    displayMs = ((unsigned long)setHours * 3600000UL) +
+                ((unsigned long)setMinutes * 60000UL) +
+                ((unsigned long)setSeconds * 1000UL);
+  } else if (timerState == STATE_RUNNING) {
+    displayMs = getCurrentTimerRemaining();
+  } else if (timerState == STATE_PAUSED || timerState == STATE_FINISHED) {
+    displayMs = timerRemainingBeforePause;
+  } else {
+    displayMs = timerDurationMs;
+  }
+
+  formatTimeHMS(displayMs, timeBuffer);
+
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.println("TIMER");
+
+  display.setTextSize(2);
+  display.setCursor(0, 18);
+  display.println(timeBuffer);
+
+  display.setTextSize(1);
+  display.setCursor(0, 44);
+
+  if (timerState == STATE_IDLE) {
+    display.print("IDLE");
+  } else if (timerState == STATE_RUNNING) {
+    display.print("RUNNING");
+  } else if (timerState == STATE_PAUSED) {
+    display.print("PAUSED");
+  } else if (timerState == STATE_SETTING) {
+    display.print("SETTING ");
+    if (timerSetField == 0) display.print("HH");
+    if (timerSetField == 1) display.print("MM");
+    if (timerSetField == 2) display.print("SS");
+  } else if (timerState == STATE_FINISHED) {
+    display.print("DONE");
+  }
+
+  display.setCursor(0, 54);
+  display.print("Hold Reset: Set");
+}
+
+// ---------------- FORMAT ----------------
+void formatTimeHMS(unsigned long totalMs, char *buffer) {
+  unsigned long totalSeconds = totalMs / 1000UL;
+  int hours = totalSeconds / 3600;
+  int minutes = (totalSeconds % 3600) / 60;
+  int seconds = totalSeconds % 60;
+
+  sprintf(buffer, "%02d:%02d:%02d", hours, minutes, seconds);
+}
+
+void formatStopwatch(unsigned long totalMs, char *buffer) {
+  unsigned long totalCentiseconds = totalMs / 10UL;
+  int minutes = (totalCentiseconds / 6000) % 100;
+  int seconds = (totalCentiseconds / 100) % 60;
+  int centiseconds = totalCentiseconds % 100;
+
+  sprintf(buffer, "%02d:%02d.%02d", minutes, seconds, centiseconds);
+}
