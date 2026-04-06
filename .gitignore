@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Arduino build files
+*.o
+*.d
+*.elf
+*.bin
+*.map
